@@ -1,119 +1,98 @@
-🚀 API Testing Tool — Backend
+# 🚀 API Testing Tool — Backend
 
-🔗 Live Application
-👉 https://apitestingtoolbe-production.up.railway.app/
+🔗 Live Application  
+https://apitestingtoolbe-production.up.railway.app/
 
-A lightweight and secure Node.js + Express backend that acts as a proxy server for API testing.
-It helps the frontend bypass CORS restrictions, forward external API requests, and persist user data using Firebase Firestore.
+A lightweight Node.js and Express backend that works as a proxy server for API testing.  
+It helps bypass CORS restrictions, forward external API requests, and store user data using Firebase Firestore.
 
-✨ Key Features
+## ✨ Features
 
-🔄 CORS-free API proxy for GET, POST, PUT, DELETE requests
+- CORS-free API proxy for GET, POST, PUT, DELETE
+- Secure Firebase Firestore integration
+- Save and manage API requests per user
+- Production-ready Railway deployment
+- Lightweight, fast, and extensible
 
-🔐 Secure Firebase integration using service account credentials
+## 📂 Project Structure
 
-💾 Save & manage API requests in Firestore
+API_TESTING_TOOL_BE/  
+├── index.js  
+├── package.json  
+├── .gitignore  
+├── README.md  
+└── serviceAccountKey.json (DO NOT COMMIT)
 
-☁️ Production-ready deployment on Railway
+## 🧰 Requirements
 
-⚡ Lightweight, fast, and easy to extend
+- Node.js v16 or higher
+- Firebase project with Firestore enabled
+- Firebase service account credentials
 
-📂 Project Structure
-API_TESTING_TOOL_BE/
-│
-├── index.js
-├── package.json
-├── .gitignore
-├── README.md
-└── serviceAccountKey.json (❌ Do NOT commit)
+## 🛠️ Local Setup and Run
 
-🧰 Requirements
+### Step 1: Navigate to backend directory
 
-🟢 Node.js v16 or higher
-
-🔥 Firebase Project
-
-Firestore enabled
-
-Service Account credentials
-
-🛠️ Local Setup & Run
-1️⃣ Navigate to backend directory
 cd API_TESTING_TOOL_BE
 
-2️⃣ Install dependencies
+### Step 2: Install dependencies
+
 npm install
 
-3️⃣ Configure Firebase credentials
+### Step 3: Configure Firebase credentials
 
-👉 See Firebase Configuration section below.
+See Firebase Configuration section below
 
-4️⃣ Start the server
+### Step 4: Start the server
+
 node index.js
 
+Server runs on http://localhost:5000
 
-📍 Server will run on http://localhost:5000
+## 🔥 Firebase Configuration
 
-🔥 Firebase Configuration (Important)
+Never commit Firebase credentials to GitHub.
 
-⚠️ Never commit Firebase credentials to GitHub
+### Option 1: Local Development (File Method)
 
-This project supports two secure methods for loading Firebase credentials.
+Place serviceAccountKey.json in the root directory at the same level as index.js  
+Add serviceAccountKey.json to .gitignore
 
-✅ Option 1: Local Development (File Method)
+### Option 2: Production or Railway (Environment Variable Method)
 
-Place your serviceAccountKey.json file in the root directory
-(same level as index.js)
+The backend checks for an environment variable named FIREBASE_SERVICE_ACCOUNT  
+Paste the entire JSON content of serviceAccountKey.json as the value  
+The backend parses it automatically at runtime
 
-Ensure .gitignore includes:
+## ☁️ Deployment on Railway
 
-serviceAccountKey.json
+### Railway Settings
 
+Root Directory: API_TESTING_TOOL_BE
 
-✔ Best for local testing
+### Environment Variables
 
-✅ Option 2: Production / Railway (Environment Variable Method)
+FIREBASE_SERVICE_ACCOUNT = Full service account JSON  
+PORT = Optional (Railway assigns automatically)
 
-The app checks for an environment variable named:
+### Build and Start Commands
 
-FIREBASE_SERVICE_ACCOUNT
-
-
-Paste the entire JSON content of serviceAccountKey.json as the value
-
-The backend automatically parses it at runtime
-
-✔ Best for cloud deployment
-
-☁️ Deployment on Railway
-
-This backend is Railway-ready 🚆
-
-🔧 Railway Configuration
-📁 Root Directory
-API_TESTING_TOOL_BE
-
-🔑 Environment Variables
-Key	Value
-FIREBASE_SERVICE_ACCOUNT	Full JSON content of serviceAccountKey
-PORT	(Optional – Railway sets automatically)
-🏗️ Build & Start Commands
-Build: npm install
+Build: npm install  
 Start: node index.js
 
-🔌 API Endpoints
-🩺 Health Check
+## 🔌 API Endpoints
+
+### Health Check
+
 GET /
 
+Returns server status
 
-✔ Verifies server is running
+### Proxy External API
 
-🔄 Proxy External API
 POST /proxy
 
-
-Request Body
-
+Request Body:
 {
   "url": "https://api.example.com",
   "method": "GET",
@@ -121,57 +100,46 @@ Request Body
   "body": {}
 }
 
+### Save API Request
 
-✔ Forwards requests to external APIs without CORS issues
-
-💾 Save API Request
 POST /save-request
 
-
-Request Body
-
+Request Body:
 {
   "userId": "user123",
-  "requestData": { }
+  "requestData": {}
 }
 
+### Delete Saved Request
 
-✔ Stores request data in Firestore
-
-🗑️ Delete Saved Request
 DELETE /delete-saved-request
 
-
-Request Body
-
+Request Body:
 {
   "userId": "user123",
   "itemId": "requestId"
 }
 
+## 📦 Dependencies
 
-✔ Removes a saved request from Firestore
+- express – Web server framework
+- axios or node-fetch – HTTP client for proxying
+- firebase-admin – Firebase Admin SDK
+- cors – Cross-Origin Resource Sharing
+- dotenv – Environment variable management
 
-📦 Dependencies
-Package	Purpose
-express	Web server framework
-axios / node-fetch	HTTP client for proxying
-firebase-admin	Firebase Admin SDK
-cors	Cross-Origin Resource Sharing
-dotenv	Environment variable management
-🔒 Security Notes
+## 🔒 Security Notes
 
-❌ Never expose serviceAccountKey.json
+Never commit serviceAccountKey.json  
+Always use environment variables in production  
+Backend acts as a secure API gateway
 
-✅ Always use environment variables in production
-
-🔐 Backend acts as a secure gateway for API testing
-
-👩‍💻 Author
+## 👩‍💻 Author
 
 Supritha RP
-Backend Developer | Java & Full-Stack | AI-Driven Builder
 
-📄 Convert this into a portfolio-quality project description
+## ⭐ Support
 
-Just tell me 👍
+Star the repository if you find it useful  
+Fork and enhance it  
+Use it as a base for your own API testing tools
